@@ -1,3 +1,9 @@
 /Default/
 /build/
 /archive/
+
+# source-highlight output (GNU source-highlight writes "-o file.html")
+*.html
+
+# cppcheck GUI project file (references a local cppcheck build dir)
+xmc_check.cppcheck
