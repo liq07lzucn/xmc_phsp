@@ -7,3 +7,5 @@
 
 # cppcheck GUI project file (references a local cppcheck build dir)
 xmc_check.cppcheck
+/example/patient/*
+!/example/patient/plan.vmc
