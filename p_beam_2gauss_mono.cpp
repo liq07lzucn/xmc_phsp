@@ -18,6 +18,7 @@
 #include <iostream>
 
 #include <sstream>
+#include <string>
 #include "p_beam_2gauss_mono.h"
 
 // ***********************************************
@@ -58,7 +59,8 @@ void p_beam_2gauss_mono::get_base_data()
 #endif
 
    // read lines
-   char line[81]  = "";    // lines to read from base data file
+   char line[1024]  = "";    // lines to read from base data file (a base data
+                              // file may contain a long OAS-PROFILE line)
    bool read_line = true;
    while (read_line)
    {
@@ -67,14 +69,19 @@ void p_beam_2gauss_mono::get_base_data()
          xvmc_error("p_beam_2gauss_mono::get_base_data",
                     "end of file reached, base data incomplete",8);
       }
-      base_file.getline(line,sizeof(line));
+      if (!base_file.getline(line,sizeof(line)))
+      {
+         xvmc_error("p_beam_2gauss_mono::get_base_data",
+                    "cannot read base data file",8);
+      }
       istringstream line_stream(line);
       char keyword[81] = "";
       line_stream >> keyword;
       if (!strcmp(keyword,"END-PARAMETERS"))
       {
-         xvmc_error("p_beam_2gauss_mono::get_base_data",
-                    "end of parameter entry, base data incomplete",8);
+         // end of this parameter entry: stop reading and check below whether
+         // all required parameters have actually been found
+         read_line = false;
       }
       else
       {
@@ -237,6 +244,40 @@ void p_beam_2gauss_mono::get_base_data()
            e_mean_con_found       ) read_line = false;
 
    } // while (read_line)
+
+   // report missing parameters instead of continuing with uninitialized values
+   {
+      std::string missing;
+      if (!p_pri_found)         missing += "PRIMARY-PHOTONS: ";
+      if (!pri_distance_found)  missing += "PRIMARY-DIST: ";
+      if (!sigma_pri_found)     missing += "PRIMARY-SIGMA: ";
+      if (!horn_0_found)        missing += "PRIMARY-HORN0: ";
+      if (!horn_1_found)        missing += "PRIMARY-HORN1: ";
+      if (!horn_2_found)        missing += "PRIMARY-HORN2: ";
+      if (!horn_3_found)        missing += "PRIMARY-HORN3: ";
+      if (!horn_4_found)        missing += "PRIMARY-HORN4: ";
+      if (!sct_distance_found)  missing += "SCATTER-DIST: ";
+      if (!sigma_sct_found)     missing += "SCATTER-SIGMA: ";
+      if (!col_mdistance_found) missing += "COLM-DIST: ";
+      if (!col_cdistance_found) missing += "COLC-DIST: ";
+      if (!col_xdistance_found) missing += "COLX-DIST: ";
+      if (!col_ydistance_found) missing += "COLY-DIST: ";
+      if (!norm_value_found)    missing += "NORM-VALUE: ";
+      if (!gray_mu_dmax_found)  missing += "GY/MU-DMAX: ";
+      if (!energy_min_found)    missing += "ENERGY-MIN: ";
+      if (!energy_max_found)    missing += "ENERGY-MAX: ";
+      if (!l_value_found)       missing += "L-VALUE: ";
+      if (!b_value_found)       missing += "B-VALUE: ";
+      if (!p_con_found)         missing += "CHARGED-PARTICLES: ";
+      if (!distance_con_found)  missing += "CHARGED-DIST: ";
+      if (!radius_con_found)    missing += "CHARGED-RADIUS: ";
+      if (!e_mean_con_found)    missing += "CHARGED-E-MEAN: ";
+      if (!missing.empty())
+      {
+         xvmc_error("p_beam_2gauss_mono::get_base_data",
+                    ("missing base data parameters: " + missing).c_str(),8);
+      }
+   }
 
    // Hyperion sets the rectangular field outline through  real set_score_rectangle(real &, real &, real &, real &);
 

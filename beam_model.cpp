@@ -103,7 +103,8 @@ void beam_model::find_base_data(const beam_core *this_beam)
 {
    extern char *base_path;      // path to the base data files
    char        *base_file_name; // base data file name
-   char         line[81] = "";  // lines to read from file
+   char         line[1024] = "";  // lines to read from file (a base data file
+                                  // may contain a long OAS-PROFILE line)
   
    if (this_beam->base_key == NULL)
    {
@@ -150,7 +151,11 @@ void beam_model::find_base_data(const beam_core *this_beam)
          xvmc_error("beam_model::find_base_data",
                     "BASE-DATA-FILE-VERSION entry not found",8);
       }
-      base_file.getline(line,sizeof(line));
+      if (!base_file.getline(line,sizeof(line)))
+      {
+         xvmc_error("beam_model::find_base_data",
+                    "cannot read base data file",8);
+      }
       istringstream line_stream(line);
       char keyword[81] = "";
       line_stream >> keyword;
@@ -184,7 +189,11 @@ void beam_model::find_base_data(const beam_core *this_beam)
          xvmc_error("beam_model::find_base_data",
                     "base data for this beam not found",8);
       }
-      base_file.getline(line,sizeof(line));
+      if (!base_file.getline(line,sizeof(line)))
+      {
+         xvmc_error("beam_model::find_base_data",
+                    "cannot read base data file",8);
+      }
       istringstream line_stream(line);
       char keyword[81] = "";
       line_stream >> keyword;

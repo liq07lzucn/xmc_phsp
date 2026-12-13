@@ -27,7 +27,8 @@
 void p_beam_1point_spec::get_base_data()
 {
    // read lines
-   char line[81]  = "";    // lines to read from base data file
+   char line[1024]  = "";    // lines to read from base data file (a base data
+                              // file may contain a long OAS-PROFILE line)
    bool read_line = true;
    while (read_line)
    {
@@ -36,7 +37,11 @@ void p_beam_1point_spec::get_base_data()
          xvmc_error("p_beam_1point_spec::get_base_data",
                     "end of file reached, base data incomplete",8);
       }
-      base_file.getline(line,sizeof(line));
+      if (!base_file.getline(line,sizeof(line)))
+      {
+         xvmc_error("p_beam_1point_spec::get_base_data",
+                    "cannot read base data file",8);
+      }
       istringstream line_stream(line);
       char keyword[81] = "";
       line_stream >> keyword;
@@ -73,7 +78,11 @@ void p_beam_1point_spec::get_base_data()
             norm_factor = ZERO;
             for (register int i=0; i<n_bin; ++i)
             {
-               base_file.getline(line,sizeof(line));
+               if (!base_file.getline(line,sizeof(line)))
+               {
+                  xvmc_error("p_beam_1point_spec::get_base_data",
+                             "cannot read energy spectrum data",8);
+               }
                istringstream line_stream(line);
                line_stream >> energy_bin[i] >> comma >> dprob[i];
                norm_factor += dprob[i];
