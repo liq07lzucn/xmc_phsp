@@ -76,6 +76,14 @@ void read_inp_file(const char *inp_name,
    while (read_cards)
    {
       inp_file.getline(rline,sizeof(rline));
+      if (!inp_file)
+      {
+         // the file ended before the terminating "*END-INPUT |" block was
+         // read. Without this check the loop spins forever on a truncated
+         // file or on a file written in a different (newer) card format.
+         xvmc_error("read_inp_file",
+                    "unexpected end of input file, no *END-INPUT | block found",8);
+      }
       rtype = rline[0];
       if (rtype == '*')
       {
@@ -1322,6 +1330,11 @@ void read_density_file(const char *hed_name, const char *dmx_name)
    while (read_cards)
    {
       hed_file >> keyword;
+      if (!hed_file)
+      {
+         xvmc_error("read_density_file",
+                    "unexpected end of density header file, no END-INPUT found",8);
+      }
 
       if (!strcmp(keyword,"END-INPUT"))
       {
@@ -1446,6 +1459,11 @@ void read_dose_file(const array_3d<float>  *inp_dose,
    while (read_cards)
    {
       hed_file >> keyword;
+      if (!hed_file)
+      {
+         xvmc_error("read_dose_file",
+                    "unexpected end of dose header file, no END-INPUT found",8);
+      }
 
       if (!strcmp(keyword,"END-INPUT"))
       {
