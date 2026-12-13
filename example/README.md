@@ -232,3 +232,24 @@ XVMC> Maximum Dose:   0.10918 10^-10 Gy cm^2
    已有的未提交改动 `io_routines.cpp`，本次未再改动源码，`git status` 仍只有这一处 M）。
 6. **统计量**：事件数太少时（例如 2000）`Efficiency` 会打印 `inf`、`ICCR error` 到几十 %，
    深度曲线全是噪声；4×10⁶ 个历史时 ICCR ≈ 1.6 %。
+
+---
+
+## 5. 用真机数据跑（bdt 转换）
+
+`bdtconv/` 子目录放的是把本机（Elekta Synergy MLCi2，机器号 3729X6MV）的 Monaco
+基数据 `XVMC/linac.bdt`（格式版本 1.6）转换成 XVMC 1.0 可读的 1.4 格式的过程与结果：
+
+- `bdtconv/convert_bdt.py` —— 转换脚本，每个补齐字段都注明来源与依据
+- `bdtconv/dat/linac_1_4.bdt` —— 转换结果
+- `bdtconv/patient/plan.vmc` —— 算例输入（`DEVICE-TYPE 103` + `DEVICE-KEY linac_1_4`）
+- `bdtconv/validation.md` —— 字段映射表、运行日志、与 `3729X6MV/meas/` 实测数据的对比与结论
+
+**注意两个不同的 dat 目录**（`init_xvmc.cpp`）：
+
+| 用途 | 路径 |
+|------|------|
+| 输运数据 water.data / compton.data / pair.data / tot_pair.data | `$XVMC_HOME/dat/` |
+| 束基数据 `<DEVICE-KEY>.bdt` | `$XVMC_WORK/dat/`（默认是当前目录的 dat/） |
+
+两者可以不同；上面的示例把它们设成同一个目录，所以看不出来。

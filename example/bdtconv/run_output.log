@@ -1,0 +1,160 @@
+XVMC>
+XVMC> Date:                 Sun Dec 13 23:03:51 2026
+XVMC> 
+XVMC> Operating system:     Linux
+XVMC> Network node:         claude
+XVMC> System release:       6.8.0-149-generic
+XVMC> System version:       #149~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Wed Oct 28 20:58:45 UTC 
+XVMC> Machine type:         x86_64
+XVMC> 
+XVMC> Number of processors: 4 
+XVMC> 
+XVMC> Reading file: /tmp/bdtconv/patient/plan.vmc
+XVMC> 
+XVMC> patient_id:         patient
+XVMC> phantom x dim:      60 
+XVMC> phantom y dim:      60 
+XVMC> phantom z dim:      60 
+XVMC> voxel x size:       0.5 cm
+XVMC> voxel y size:       0.5 cm
+XVMC> voxel z size:       0.5 cm
+XVMC> plan_id:            plan
+XVMC> number of beams:    1 
+XVMC> sum of weights:     1 
+XVMC> number of MUs:      0 
+XVMC> result type:        0 
+XVMC> film_factor:        1 
+XVMC> 
+XVMC> id:                 0 
+XVMC> type:               0 
+XVMC> model_id:           1 
+XVMC> weight:             1 
+XVMC> base_key:           linac_1_4
+XVMC> n_history:          30000000 
+XVMC> n_repeat:           1 
+XVMC> n_rotate:           1 
+XVMC> n_batch:            4 
+XVMC> energy:             6 MeV
+XVMC> iso_center.x:       15 cm
+XVMC> iso_center.y:       15 cm
+XVMC> iso_center.z:       10 cm
+XVMC> gantry_rotation:    0 
+XVMC> start_gantry_angle: 0 deg
+XVMC> stop_gantry_angle:  0 deg
+XVMC> table_angle:        0 deg
+XVMC> collimator_angle:   0 deg
+XVMC> open_x1:            -5 cm
+XVMC> open_x2:            5 cm
+XVMC> open_y1:            -5 cm
+XVMC> open_y2:            5 cm
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/patient.hed
+XVMC> Writing file: /tmp/bdtconv/patient/patient.dmx
+XVMC> 
+XVMC> electron step size: 0.12 
+XVMC> electron cut-off:   0.5 
+XVMC> photon cut-off:     0.05 
+XVMC> pri. KERMA cut-off: 1 
+XVMC> sec. KERMA cut-off: 2 
+XVMC> 
+XVMC> ref_point.x: 15 cm
+XVMC> ref_point.y: 15 cm
+XVMC> ref_point.z: 10 cm
+XVMC> 
+XVMC> Initialize dose arrays
+XVMC> 
+XVMC> ======================
+XVMC> = Initialize beam: 0 
+XVMC> ======================
+XVMC> 
+XVMC> Opening base data file: /tmp/bdtconv/dat/linac_1_4.bdt
+XVMC> 
+XVMC> p_pri:         81 %
+XVMC> pri_distance:  0 cm
+XVMC> sigma_pri:     0.09 cm
+XVMC> horn_0:        0.000206 
+XVMC> horn_1:        -0.012743 
+XVMC> horn_2:        0.21698 
+XVMC> horn_3:        -1.4381 
+XVMC> horn_4:        3 
+XVMC> p_sct:         19 %
+XVMC> sct_distance:  11.9 cm
+XVMC> sigma_sct:     2.38 cm
+XVMC> col_mdistance: 30 cm
+XVMC> col_cdistance: 33.6 cm
+XVMC> col_xdistance: 41.1 cm
+XVMC> col_ydistance: 47 cm
+XVMC> norm_value:    0.090444 
+XVMC> gray_mu_dmax:  0.014855 Gy
+XVMC> energy_min:    0.25 MeV
+XVMC> energy_max:    7.2 MeV
+XVMC> l:             1.9 
+XVMC> b:             0.95 
+XVMC> p_con:         1.6775 %
+XVMC> distance_con:  15.7 cm
+XVMC> radius_con:    2.3 cm
+XVMC> e_mean_con:    1.33 MeV
+XVMC> 
+XVMC> Average beam area on the calculation cube surface: 81 cm^2
+XVMC>   Effective beam width: 9 cm
+XVMC> 
+XVMC> Total minimum step size: 0.0681243 cm
+XVMC> Total maximum step size: 0.0681243 cm
+XVMC> 
+XVMC> ==============================================
+XVMC> = Start simulation for beam: 0 (photon beam)
+XVMC> ==============================================
+XVMC> finished:   2, process:    2, CPU time:     68.6 s,    42  75
+XVMC> finished:   0, process:    0, CPU time:     68.7 s,    19  52
+XVMC> finished:   3, process:    3, CPU time:     68.7 s,    84  20
+XVMC> finished:   1, process:    1, CPU time:     68.8 s,    23  56
+XVMC> 
+XVMC> Total CPU time: 68.77 s
+XVMC> Maximum dose:   0.0833662 10^-10 Gy cm^2
+XVMC> 
+XVMC> Reference dose: 0.0607726 +/- 0.000931716 10^-10 Gy cm^2
+XVMC> 
+XVMC> Average ICCR error:       2.11565 %
+XVMC> Efficiency:               32.4872 s^(-1)
+XVMC> CPU time for 2% error:    76.9533 s
+XVMC> 
+XVMC> Creating 3D dose and error files for this beam
+XVMC> ==============================================
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan01.hed
+XVMC> Writing file: /tmp/bdtconv/patient/plan01.d3d
+XVMC> Writing file: /tmp/bdtconv/patient/plan01.e3d
+XVMC> 
+XVMC> Total CPU time: 68.77 s
+XVMC> Maximum Dose:   0.0833662 10^-10 Gy cm^2
+XVMC> 
+XVMC> Reference Dose: 0.0607726 +/- 0.000931716 10^-10 Gy cm^2
+XVMC> 
+XVMC> Creating total 3D dose and error files
+XVMC> ======================================
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan00.hed
+XVMC> Writing file: /tmp/bdtconv/patient/plan00.d3d
+XVMC> Writing file: /tmp/bdtconv/patient/plan00.e3d
+XVMC> 
+XVMC> Creating profiles
+XVMC> =================
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.pz0
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.py0
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.py1
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.py2
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.px0
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.px1
+XVMC> 
+XVMC> Writing file: /tmp/bdtconv/patient/plan.px2
+XVMC> 
+XVMC> ===========================
+XVMC> = END OF DOSE CALCULATION =
+XVMC> ===========================
+XVMC> 
